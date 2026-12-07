@@ -315,8 +315,8 @@ tag; RTSan runs everything. To reproduce a shard locally: `ctest --preset asan -
   saved it: a pull request reads `main`'s caches, but nobody reads a pull request's, so PRs never
   save. GitHub evicts a cache unused for 7 days and the least recently used ones past the
   repository's 10 GB; the nightly kept them alive while it ran (it is off; "The required checks"
-  above). After a change that alters a cache key (a pin,
-  the LLVM version), merge it and run `gh workflow run ci.yml --ref main` once to seed the caches.
+  above). After a change that alters a cache key (a pin, the LLVM version), merge it and run
+  `gh workflow run ci.yml --ref main` once to seed the caches.
 
 **Presets.** They are defined in `CMakePresets.json`. Each one builds into `build/<preset>/`,
 except `windows-clangcl`, which builds into `build/windows/`.
