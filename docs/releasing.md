@@ -386,6 +386,12 @@ prints a password.
 
 ## Nightlies
 
+**The nightly is off since 2026-12-07** (the director; INTENT §23 #98): the `schedule` trigger in
+`ci.yml` is commented out, so no run is a `nightly`. The rest of this section, and the table's
+nightly row above, say what a scheduled run does once the trigger is restored, which M5's rolling
+pre-release needs. Until then a dispatch with `installers: true` (the dry run) is the way to get
+the installers from `main`.
+
 The schedule runs every night at 03:17 UTC on `main` as `nightly`: a normal CI run, then the
 installers with the version `<X.Y.Z>-dev.<yyyymmdd>.g<sha7>` (say `0.2.0-dev.20261029.g95bee95`;
 the `g` keeps a hash of digits alone, with a leading zero, a valid semver identifier), signed when

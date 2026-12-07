@@ -272,6 +272,16 @@ embedded in the editor, the content and installer READMEs are staged into the pr
 root `README.md` is checked by a test). Pushes, the nightly, dispatches and tags always run
 everything.
 
+**The nightly is off** (the director, 2026-12-07; INTENT §23 #98): `ci.yml`'s `schedule` trigger
+is commented out, so nothing runs on a timer. Where this file says "the nightly", read what a
+scheduled run does once the trigger is restored. Until then:
+- `gh workflow run ci.yml --ref main` is the full run: the full-length benchmarks with their
+  verdicts and artifacts, the `slow` tests under ASan and Rosetta, and the fresh-container
+  bootstrap. Add `-f installers=true` for the installers.
+- Nothing keeps `main`'s caches alive between pushes. After a week without a push or a dispatch on
+  `main` GitHub evicts them, and the next run on `main` saves them again.
+- Restore the trigger before M5 sets `GG_PUBLISH_NIGHTLY`: the `nightly` pre-release needs it.
+
 **CI's sanitizer jobs** (INTENT §23 #74). ASan + UBSan runs in six shards side by side, each
 running every sixth test (`ctest -I <shard>,,6`; a fixture's setup test joins any shard that needs
 it), and RTSan in a seventh job. `sanitizers (asan, rtsan)`, the check the release job needs, passes
@@ -304,7 +314,8 @@ tag; RTSan runs everything. To reproduce a shard locally: `ctest --preset asan -
   dispatch on `main`) save them, also after a failed build. GitHub scopes a cache to the ref that
   saved it: a pull request reads `main`'s caches, but nobody reads a pull request's, so PRs never
   save. GitHub evicts a cache unused for 7 days and the least recently used ones past the
-  repository's 10 GB; the nightly keeps them alive. After a change that alters a cache key (a pin,
+  repository's 10 GB; the nightly kept them alive while it ran (it is off; "The required checks"
+  above). After a change that alters a cache key (a pin,
   the LLVM version), merge it and run `gh workflow run ci.yml --ref main` once to seed the caches.
 
 **Presets.** They are defined in `CMakePresets.json`. Each one builds into `build/<preset>/`,

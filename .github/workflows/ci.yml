@@ -73,9 +73,12 @@ on:
         description: "Build and sign the installers and upload them as artifacts; publish nothing"
         type: boolean
         default: false
-  # The nightly full-length benchmark (and a fresh run of everything else) on main.
-  schedule:
-    - cron: "17 3 * * *"
+  # The nightly full-length benchmark (and a fresh run of everything else) on main: off since
+  # 2026-12-07 (the director; INTENT §23 #98), so nothing runs on a timer. Everything this file
+  # says of "the nightly" and of a `schedule` event stands and is what a scheduled run does once
+  # these two lines are restored. Until then `gh workflow run ci.yml --ref main` is the full run.
+  # schedule:
+  #   - cron: "17 3 * * *"
 
 permissions:
   contents: read
